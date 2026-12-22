@@ -1,0 +1,66 @@
+ERIXON — EDITABLE JFRAME VERSION (NetBeans)
+==================================================
+
+OPEN THE PROJECT
+1. Extract the whole ZIP.
+2. Open Apache NetBeans (or NetBeans 8.2 with JDK 8).
+3. File > Open Project. Choose the ERIXON_Ant folder that contains build.xml.
+4. Expand Source Packages > erixon.
+5. Double-click DashboardForm.java, LoginForm.java, ProductsForm.java, etc.
+6. Click Design at the top of the editor (next to Source).
+   Your frame, sidebar, labels, fields, buttons, and tables are individually selectable.
+7. Press F6 to run the complete application. Start MySQL in XAMPP first.
+   Run File for dashboard forms now opens login for authentication.
+
+ADD / REMOVE / REDESIGN
+- Add: select workspacePanel in Navigator, then drag a JLabel, JButton, JTextField,
+  JTable, JPanel, or any other Swing control from Palette into the form.
+- Move: select a component and drag it to the position you want.
+- Resize: drag its sizing handles. This project uses Null Layout through NetBeans
+  (no external AbsoluteLayout dependency). The form canvas is workspacePanel.
+- Change: select a component, open Properties, and edit text, font, background,
+  foreground, border, icon, or size. Sidebar buttons are also editable.
+- Remove: select the unwanted component in Navigator or Design and press Delete.
+- If a component is covered by a background panel, use Navigator to select it
+  and adjust component order / bring it forward; or place it in workspacePanel.
+- Double-click a new JButton to create its actionPerformed event, or use Properties >
+  Events. Write your own event code to give it a new function.
+- Save, Clean and Build, and Run after editing.
+
+IMPORTANT: EXISTING FUNCTIONAL CONTROLS
+Each original control has a stable Swing name in its Properties > name (for example
+erixon.archiveButton). The code binds to that name instead of NetBeans' generated
+Java variable name. You can rename the variable and change its design without
+disconnecting the original action, provided the name property is kept.
+
+You may delete an original component; a detached placeholder prevents most removal-
+related compilation/startup errors. Removing a real action button, input, or table
+also removes access to its feature. Do not delete login, checkout, and navigation
+controls unless you are intentionally removing those features.
+
+To replace an existing button with a new one and keep its behavior:
+1. Delete the old button.
+2. Drag a new JButton into workspacePanel.
+3. Set the new button's Properties > name to the old component's name (for example
+   erixon.archiveButton). Use the same Swing type, and do not reuse a name twice.
+4. Change its visible text, colors, location, and font as desired.
+5. Save and run. The existing action is bound to the new button at runtime.
+
+Do not manually edit the guarded initComponents block in Source. NetBeans owns
+that block. Runtime values (orders, stock, names, totals, tables, charts) are filled
+by code rather than fake screenshots. Shop and Home repeat ProductCardForm, which
+is an intentionally reusable JPanel. Open ProductCardForm.java > Design to restyle
+the repeated card. The product editor, receipts and confirmations are Swing
+dialogs constructed in Java; their controls are not separate JFrame forms.
+
+MYSQL
+See README.md for the database import, connection settings, and default login
+accounts. The included JAR is for quick demo use; editing source requires NetBeans.
+
+TESTING
+16 JFrame .java/.form pairs and 1 reusable JPanel pair, validated XML and Java
+source; Java 8 source/target compilation passed. Local backend tests passed.
+A source copy with an original label and functional button removed/replaced was
+compiled successfully. Visual content was rendered headlessly (temporary JPanel
+test peer instead of the desktop JFrame); actual graphical NetBeans Design tab
+and live MySQL could not be opened here and must be verified on your PC.
